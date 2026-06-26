@@ -13,6 +13,7 @@ and reproduces its output exactly.
 - 🔢 **الأعداد الترتيبية** (الأول، الثانية، الحادي والعشرون...).
 - ➗ **الكسور العشرية** (`12.45` → «اثنا عشر فاصلة أربعة خمسة»).
 - ♀️♂️ **التذكير والتأنيث** (ثلاثة / ثلاث).
+- 🔁 **العملية العكسية**: تحويل الكلمات العربية إلى رقم (`WordsToNumber`).
 - بدون أي اعتماديات خارجية (standard library only).
 
 ## التثبيت / Installation
@@ -67,6 +68,10 @@ arabicwordify.ConvertDecimal("12.45") // "اثنا عشر فاصلة أربعة 
 
 // ♀️ التذكير والتأنيث (0-999)
 arabicwordify.ConvertGender(3, arabicwordify.Feminine) // "ثلاث"
+
+// 🔁 العملية العكسية — من الكلمات إلى رقم
+arabicwordify.WordsToNumber("أربعة ألف و أربعمائة و واحد و عشرون") // 4421
+arabicwordify.WordsToNumber("سالب خمسة")                          // -5
 ```
 
 العملات الجاهزة: `SAR` `USD` `AED` `EGP` `KWD` `QAR`. ويمكنك تعريف عملتك الخاصة عبر بنية `Currency`.
@@ -84,6 +89,9 @@ func ConvertCurrencyString(amount string, c Currency) (string, error)
 func ConvertOrdinal(n int64, g Gender) (string, error)
 func ConvertDecimal(s string) (string, error)
 func ConvertGender(n int64, g Gender) (string, error)
+
+// العملية العكسية: من الكلمات إلى رقم
+func WordsToNumber(s string) (int64, error)
 ```
 
 ## أداة سطر الأوامر / CLI

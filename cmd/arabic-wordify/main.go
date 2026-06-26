@@ -6,7 +6,7 @@
 //
 // Flags:
 //
-//	-mode   one of: cardinal (default), currency, ordinal, decimal
+//	-mode   one of: cardinal (default), currency, ordinal, decimal, parse
 //	-cur    currency code for -mode=currency: SAR USD AED EGP KWD QAR (default SAR)
 //	-fem    use feminine forms (for ordinal/cardinal)
 //
@@ -34,7 +34,7 @@ var currencies = map[string]arabicwordify.Currency{
 }
 
 func main() {
-	mode := flag.String("mode", "cardinal", "cardinal|currency|ordinal|decimal")
+	mode := flag.String("mode", "cardinal", "cardinal|currency|ordinal|decimal|parse")
 	cur := flag.String("cur", "SAR", "currency code for -mode=currency")
 	fem := flag.Bool("fem", false, "use feminine forms")
 	flag.Parse()
@@ -77,6 +77,11 @@ func emit(s, mode, cur string, fem bool) {
 		}
 	case "decimal":
 		text, err = arabicwordify.ConvertDecimal(s)
+	case "parse":
+		var n int64
+		if n, err = arabicwordify.WordsToNumber(s); err == nil {
+			text = strconv.FormatInt(n, 10)
+		}
 	default:
 		if fem {
 			var n int64

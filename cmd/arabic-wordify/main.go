@@ -34,10 +34,21 @@ var currencies = map[string]arabicwordify.Currency{
 }
 
 func main() {
-	mode := flag.String("mode", "cardinal", "cardinal|currency|ordinal|decimal|parse")
+	mode := flag.String("mode", "cardinal", "cardinal|currency|ordinal|decimal|parse|lexicon")
 	cur := flag.String("cur", "SAR", "currency code for -mode=currency")
 	fem := flag.Bool("fem", false, "use feminine forms")
 	flag.Parse()
+
+	if *mode == "lexicon" {
+		for _, e := range arabicwordify.Lexicon() {
+			g := "م"
+			if e.Gender == arabicwordify.Feminine {
+				g = "ث"
+			}
+			fmt.Printf("%-12d %-10s %s\t%s\n", e.Value, e.Category, g, e.Word)
+		}
+		return
+	}
 
 	args := flag.Args()
 	if len(args) == 0 {

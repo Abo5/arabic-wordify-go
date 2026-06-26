@@ -1,5 +1,10 @@
 # Changelog
 
+## غير منشور (Unreleased)
+- `WordsToNumber`: العملية العكسية (من الكلمات إلى رقم).
+- `Lexicon()` + ملف `LEXICON.md`: المعجم الكامل لمفردات الأعداد، مولّد بـ `go generate`.
+- أوضاع CLI جديدة: `-mode=parse` و `-mode=lexicon`.
+
 ## v1.0.0
 
 أول إصدار. Go port of the Ruby gem

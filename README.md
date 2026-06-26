@@ -14,6 +14,7 @@ and reproduces its output exactly.
 - ➗ **الكسور العشرية** (`12.45` → «اثنا عشر فاصلة أربعة خمسة»).
 - ♀️♂️ **التذكير والتأنيث** (ثلاثة / ثلاث).
 - 🔁 **العملية العكسية**: تحويل الكلمات العربية إلى رقم (`WordsToNumber`).
+- 📖 **المعجم الكامل**: قاموس مفردات الأعداد عبر `Lexicon()` وملف مرجعي [`LEXICON.md`](LEXICON.md).
 - بدون أي اعتماديات خارجية (standard library only).
 
 ## التثبيت / Installation
@@ -92,7 +93,22 @@ func ConvertGender(n int64, g Gender) (string, error)
 
 // العملية العكسية: من الكلمات إلى رقم
 func WordsToNumber(s string) (int64, error)
+
+// المعجم الكامل لمفردات الأعداد
+func Lexicon() []Entry
 ```
+
+### المعجم / Lexicon
+
+```go
+for _, e := range arabicwordify.Lexicon() {
+    fmt.Println(e.Value, e.Category, e.Gender, e.Word)
+}
+// 0 zero ... صفر / 1 unit ... واحد / 11 teen ... أحد عشر / 1000000 scale ... مليون ...
+```
+
+المرجع الكامل (كل المفردات + الأعداد 0–100 + أمثلة كبيرة + التفقيط) مولّد في
+[`LEXICON.md`](LEXICON.md)، ويُعاد توليده بـ `go generate ./...`.
 
 ## أداة سطر الأوامر / CLI
 
